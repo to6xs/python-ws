@@ -1378,7 +1378,7 @@ if NEZHA_AVAILABLE:
                 await asyncio.gather(task_receiver(), state_sender(), return_exceptions=True)
 
             except Exception as e:
-                logger.error(f'[Agent] 连接错误: {e}', file=sys.stderr)
+                logger.error('[Agent] 连接错误: %s', e, exc_info=True)
 
             await asyncio.sleep(RETRY_DELAY)
 
